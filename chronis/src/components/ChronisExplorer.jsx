@@ -331,7 +331,7 @@ function drawScene(gl, program, locations, meshes, pose, themeColors, focus, pro
   return { base, viewProjection, camera, explode, focusTurn, blue, green, amber, red };
 }
 
-function placeHotspots(stage, positions, refs, chapter, settled) {
+function placeHotspots(positions, refs, chapter, settled) {
   HOTSPOTS.forEach((hotspot) => {
     const element = refs.current[hotspot.id];
     if (!element) return;
@@ -510,7 +510,7 @@ export default function ChronisExplorer() {
         const chapterPosition = progressRef.current.current * 4;
         const settled = Math.abs(progressRef.current.target - progressRef.current.current) < 0.003
           && !pointer.current.down && Math.abs(pointer.current.velocity) < 0.015;
-        placeHotspots(stage, projected, hotspotRefs, Math.min(4, Math.floor(chapterPosition + 0.00001)), settled);
+        placeHotspots(projected, hotspotRefs, Math.min(4, Math.floor(chapterPosition + 0.00001)), settled);
       };
 
       const render = (time) => {
@@ -529,7 +529,7 @@ export default function ChronisExplorer() {
           pointer.current.pitch *= Math.exp(-4 * delta);
         }
         const idleTarget = !reducedRef.current && progressRef.current.visible && chapterRef.current === 0 && !pointer.current.down ? current.idle + delta * 0.12 : current.idle;
-        const compact = window.matchMedia('(max-width: 760px)').matches;
+        const compact = stage.clientWidth <= 760;
         current.idle = idleTarget;
         current.yaw += (pose.yaw + pointer.current.yaw + current.idle - current.yaw) * easing;
         current.pitch += (pose.pitch + pointer.current.pitch - current.pitch) * easing;
@@ -537,9 +537,13 @@ export default function ChronisExplorer() {
         current.shiftX += ((compact ? 0 : pose.shiftX) - current.shiftX) * easing;
         current.shiftY += ((compact ? -0.78 : pose.shiftY) - current.shiftY) * easing;
 
-        colors.blue = readColor('--blue'); colors.green = readColor('--green');
-        colors.amber = readColor('--amber'); colors.red = readColor('--red');
-        colors.background = readColor('--bg');
+        const activeTheme = document.documentElement.dataset.theme;
+        if (colors.theme !== activeTheme) {
+          colors.blue = readColor('--blue'); colors.green = readColor('--green');
+          colors.amber = readColor('--amber'); colors.red = readColor('--red');
+          colors.background = readColor('--bg');
+          colors.theme = activeTheme;
+        }
         gl.clearColor(colors.background[0], colors.background[1], colors.background[2], 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         const drawState = drawScene(gl, program, locations, meshes, current, colors, focusRef.current, progressRef.current.current * 4);
@@ -597,6 +601,7 @@ export default function ChronisExplorer() {
   const pointerDown = (event) => {
     if (event.button !== 0) return;
     pointer.current.down = true;
+    pointer.current.velocity = 0;
     pointer.current.x = event.clientX;
     pointer.current.y = event.clientY;
     event.currentTarget.setPointerCapture(event.pointerId);
