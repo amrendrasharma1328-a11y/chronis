@@ -44,24 +44,24 @@ An in-process worker processes export jobs. It is designed for one API instance.
 flowchart TD
     Manual[Manual event from web client] --> UserAuth[Verify owner session]
     Device[Batch from registered device] --> DeviceAuth[Verify device ID and secret]
-    DeviceAuth --> BatchCheck[Validate batch shape, dates, and size]
-    UserAuth --> BatchCheck
-    BatchCheck --> UserLock[Acquire per-user transaction lock]
-    UserLock --> DeviceCheck{Device request?}
-    DeviceCheck -->|Yes| RowLock[Lock device row and re-check owner and switch]
-    DeviceCheck -->|No| Idempotency
+    DeviceAuth --> UserLock
+    UserAuth --> UserLock[Acquire per-user transaction lock]
+    UserLock --> RowLock[Lock attached device; re-check owner and switch]
     RowLock -->|Off or erased| Reject[Reject request]
-    RowLock -->|On| Idempotency[Check device + event ID]
+    RowLock -->|On| BatchCheck[Validate event shape, dates, and size]
+    BatchCheck --> Tombstone{Event ID already erased?}
+    Tombstone -->|Yes| Erased[Return erased result; do not restore]
+    Tombstone -->|No| Idempotency[Check device + event ID]
     Idempotency -->|Same ID, same content| Duplicate[Return duplicate result]
     Idempotency -->|Same ID, different content| Conflict[Return 409; roll back batch]
-    Idempotency -->|New event| Store[Store event and erased-ID protection]
+    Idempotency -->|New event| Store[Store event]
     Store --> Order[Order by capture time, device, and sequence]
     Order --> Rebuild[Recompute eligible memories]
     Rebuild --> Cite[Store source event IDs with each memory]
     Cite --> Views[Events, memories, and supported answers]
 ```
 
-Manual events and device batches converge on the same event/memory services. The device-state check is specific to device ingestion; the owner session is required for manual entry.
+Manual events and device batches converge on the same event/memory services and per-user lock. Manual entry uses the owner's session; ingestion uses device credentials. Both are attached to a registered device, and both reject writes when that device is off.
 
 ### Recall, export, and erasure
 
