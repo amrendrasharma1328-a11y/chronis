@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
 import MemoryFlow from '../components/MemoryFlow';
+import ChronisExplorer from '../components/ChronisExplorer';
 
 const steps = [
   {
@@ -107,6 +108,8 @@ export default function Landing() {
         </section>
 
         <MemoryFlow />
+
+        <ChronisExplorer />
 
         <section className="landing-privacy" id="privacy">
           <div>
