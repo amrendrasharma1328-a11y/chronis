@@ -6,7 +6,7 @@ if (!new URL(process.env.DATABASE_URL).pathname.endsWith('_test')) throw new Err
 const { app } = await import('../../src/app.js');
 export const { pool } = await import('../../src/db/pool.js');
 export const exportsSvc = await import('../../src/services/exports.js');
-const { migrate } = await import('../../src/db/migrate.js');
+export const { migrate } = await import('../../src/db/migrate.js');
 
 let server, base, n = 0;
 export async function start() {

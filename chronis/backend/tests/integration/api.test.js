@@ -1,9 +1,16 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir } from 'node:fs/promises';
-import { start, stop, req, account, ev, pool, exportsSvc } from './setup.js';
+import { start, stop, req, account, ev, pool, exportsSvc, migrate } from './setup.js';
 before(start);
 after(stop);
+
+test('migration runner adopts a complete existing schema without migration records', async () => {
+  await pool.query('DELETE FROM schema_migrations');
+  await migrate();
+  const { rows } = await pool.query('SELECT name FROM schema_migrations ORDER BY name');
+  assert.deepEqual(rows.map(({ name }) => name), ['001_init.sql', '002_erased_events.sql']);
+});
 
 test('auth: validation, bad and revoked tokens, logout', async () => {
   const u = await account();
