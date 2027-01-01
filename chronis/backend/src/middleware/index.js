@@ -5,7 +5,7 @@ import { HttpError } from '../utils/index.js';
 export function cors(req, res, next) {
   const { origin } = req.headers;
   // Also the CSRF guard: browsers send Origin on cross-origin writes.
-  if (origin && origin !== config.origin) return next(new HttpError(403, 'Origin not allowed'));
+  if (origin && !config.origins.has(origin)) return next(new HttpError(403, 'Origin not allowed'));
   res.set({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
   if (origin) res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Allow-Methods': 'GET, POST, DELETE', Vary: 'Origin' });
   return req.method === 'OPTIONS' ? res.sendStatus(204) : next();

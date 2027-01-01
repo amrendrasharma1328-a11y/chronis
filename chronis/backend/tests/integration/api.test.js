@@ -84,6 +84,9 @@ test('malformed and oversized payloads give 4xx', async () => {
   assert.equal((await req('POST', '/ingest', { headers: u.creds, raw: JSON.stringify({ pad: 'x'.repeat(3e5) }) })).status, 413);
   for (const bad of [ev('e', 'x'.repeat(2001)), ev('e', 'nul\0byte'), ev('e', 'ok', -1), ev('e', 'ok', 1, 'yesterday'), null]) assert.equal((await u.send([bad])).status, 400);
   assert.equal((await u.send(Array.from({ length: 101 }, (_, i) => ev('n' + i)))).status, 400);
+  const deployedOrigin = await req('OPTIONS', '/overview', { headers: { origin: 'https://chronis-iota.vercel.app' } });
+  assert.equal(deployedOrigin.status, 204);
+  assert.equal(deployedOrigin.headers.get('access-control-allow-origin'), 'https://chronis-iota.vercel.app');
   assert.equal((await req('GET', '/overview', { token: u.token, headers: { origin: 'https://evil.test' } })).status, 403);
 });
 

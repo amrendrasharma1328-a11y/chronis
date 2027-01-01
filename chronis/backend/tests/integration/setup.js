@@ -19,7 +19,7 @@ export const stop = async () => { server.close(); await pool.end(); };
 export async function req(method, path, { token, body, raw, headers = {} } = {}) {
   const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }), ...headers }, body: raw ?? (body && JSON.stringify(body)) });
   const text = await res.text();
-  return { status: res.status, body: text ? JSON.parse(text) : null };
+  return { status: res.status, body: text ? JSON.parse(text) : null, headers: res.headers };
 }
 export async function account() {
   const email = `u${++n}@test.dev`;
