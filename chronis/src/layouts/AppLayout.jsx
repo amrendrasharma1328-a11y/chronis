@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useData } from '../hooks/useData';
 import { Loading, ErrorState } from '../components/ui';
 import Landing from '../pages/Landing';
+import ThemeToggle from '../components/ThemeToggle';
 
 const NAV = [['/', 'Overview'], ['/devices', 'Devices'], ['/events', 'Events'], ['/memories', 'Memories'], ['/ask', 'Ask Chronis'], ['/settings', 'Privacy & Settings']];
 
@@ -34,7 +35,7 @@ export default function AppLayout() {
         <div className="top">
           <button className="menu" onClick={() => setOpen(true)}>Menu</button>
           <span>{pathname === '/profile' ? 'Profile' : NAV.find(([to]) => to === pathname)?.[1]}</span>
-          <div className="row"><small>{user.email}</small><Link className="btn profile-link" to="/profile">Profile</Link><button onClick={() => logout().catch((e) => setLogoutError(e.message))}>Log out</button></div>
+          <div className="row"><small>{user.email}</small><ThemeToggle /><Link className="btn profile-link" to="/profile">Profile</Link><button onClick={() => logout().catch((e) => setLogoutError(e.message))}>Log out</button></div>
         </div>
         <main>
           {logoutError && <ErrorState message={'Log out failed. ' + logoutError} />}

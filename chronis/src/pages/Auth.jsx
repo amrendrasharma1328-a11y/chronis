@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Field, ErrorState } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
+import ThemeToggle from '../components/ThemeToggle';
 import { useAction } from '../hooks/useData';
 import { api } from '../services/api';
 import { isEmail } from '../utils';
@@ -27,6 +28,7 @@ export default function Auth({ signup }) {
   };
   return (
     <div className="auth">
+      <ThemeToggle className="auth-theme-toggle" />
       <form className="card" onSubmit={submit} noValidate>
         <div className="logo"><b />Chronis</div>
         <h1>{signup ? 'Create your account' : 'Log in to your memory'}</h1>

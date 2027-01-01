@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../components/ThemeToggle';
 
 const steps = [
   {
@@ -28,6 +29,7 @@ export default function Landing() {
           <a href="#privacy">Your data</a>
         </nav>
         <div className="landing-nav-actions">
+          <ThemeToggle />
           <Link className="landing-login" to="/login">Log in</Link>
           <Link className="btn primary landing-nav-cta" to="/signup">Get started</Link>
         </div>

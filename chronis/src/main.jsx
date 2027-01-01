@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './hooks/useAuth';
+import { ThemeProvider } from './hooks/useTheme';
 import AppLayout from './layouts/AppLayout';
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
@@ -13,7 +14,7 @@ import Profile from './pages/Profile';
 import './styles/index.css';
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter><AuthProvider><Routes>
+  <ThemeProvider><BrowserRouter><AuthProvider><Routes>
     <Route path="/login" element={<Auth key="login" />} />
     <Route path="/signup" element={<Auth key="signup" signup />} />
     <Route element={<AppLayout />}>
@@ -26,5 +27,5 @@ createRoot(document.getElementById('root')).render(
       <Route path="profile" element={<Profile />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes></AuthProvider></BrowserRouter>
+  </Routes></AuthProvider></BrowserRouter></ThemeProvider>
 );
