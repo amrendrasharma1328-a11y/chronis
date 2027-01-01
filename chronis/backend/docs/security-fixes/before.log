@@ -1,0 +1,162 @@
+
+> chronis-api@0.1.0 test
+> node --test --test-concurrency=1 "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: auth: validation, bad and revoked tokens, logout
+ok 1 - auth: validation, bad and revoked tokens, logout
+  ---
+  duration_ms: 1167.134445
+  type: 'test'
+  ...
+# Subtest: users cannot see or change each other’s data
+ok 2 - users cannot see or change each other’s data
+  ---
+  duration_ms: 720.369927
+  type: 'test'
+  ...
+# Subtest: idempotent: simultaneous duplicate batches store once; changed content conflicts
+ok 3 - idempotent: simultaneous duplicate batches store once; changed content conflicts
+  ---
+  duration_ms: 427.655354
+  type: 'test'
+  ...
+# Subtest: late events sort deterministically and complete a repeated memory
+ok 4 - late events sort deterministically and complete a repeated memory
+  ---
+  duration_ms: 372.439746
+  type: 'test'
+  ...
+# Subtest: OFF device, bad secret and erased device are rejected
+ok 5 - OFF device, bad secret and erased device are rejected
+  ---
+  duration_ms: 309.27868
+  type: 'test'
+  ...
+# Subtest: concurrent device erase and ingestion leaves nothing behind
+ok 6 - concurrent device erase and ingestion leaves nothing behind
+  ---
+  duration_ms: 1510.5173
+  type: 'test'
+  ...
+# POST /ingest TypeError
+# Subtest: malformed and oversized payloads give 4xx
+not ok 7 - malformed and oversized payloads give 4xx
+  ---
+  duration_ms: 316.58091
+  type: 'test'
+  location: '/home/claude/chronis/backend/tests/integration/api.test.js:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/chronis/backend/tests/integration/api.test.js:85:135)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: audit holds counts only and is append-only; errors do not log content
+ok 8 - audit holds counts only and is append-only; errors do not log content
+  ---
+  duration_ms: 339.473179
+  type: 'test'
+  ...
+# Subtest: export: pending to completed, consistent snapshot, own data only
+ok 9 - export: pending to completed, consistent snapshot, own data only
+  ---
+  duration_ms: 643.058911
+  type: 'test'
+  ...
+# Subtest: account erase removes data and sessions
+ok 10 - account erase removes data and sessions
+  ---
+  duration_ms: 394.749715
+  type: 'test'
+  ...
+# Subtest: FIX 1: a replayed batch cannot bring back an erased event
+not ok 11 - FIX 1: a replayed batch cannot bring back an erased event
+  ---
+  duration_ms: 563.875716
+  type: 'test'
+  location: '/home/claude/chronis/backend/tests/integration/security.test.js:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/chronis/backend/tests/integration/security.test.js:13:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: FIX 2: exports containing erased data are destroyed
+not ok 12 - FIX 2: exports containing erased data are destroyed
+  ---
+  duration_ms: 362.558633
+  type: 'test'
+  location: '/home/claude/chronis/backend/tests/integration/security.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/chronis/backend/tests/integration/security.test.js:24:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rule A: only explicit leading statements
+ok 13 - rule A: only explicit leading statements
+  ---
+  duration_ms: 21.255476
+  type: 'test'
+  ...
+# Subtest: rule B: three distinct days within 30
+ok 14 - rule B: three distinct days within 30
+  ---
+  duration_ms: 1.667518
+  type: 'test'
+  ...
+# Subtest: last Tuesday is strictly before today
+ok 15 - last Tuesday is strictly before today
+  ---
+  duration_ms: 0.81015
+  type: 'test'
+  ...
+# Subtest: ask cites support, filters by date, and refuses otherwise
+ok 16 - ask cites support, filters by date, and refuses otherwise
+  ---
+  duration_ms: 7.362754
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 13
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8272.195803

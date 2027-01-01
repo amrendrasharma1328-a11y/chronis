@@ -1,0 +1,11 @@
+--- /tmp/base/src/services/ingest.js	2027-01-01 09:36:40.748663201 +0000
++++ src/services/ingest.js	2027-01-01 09:36:40.916614538 +0000
+@@ -9,6 +9,8 @@
+ async function store(c, userId, device, events) {
+   const result = { accepted: [], duplicates: [], erased: [] }, conflicts = [];
+   for (const e of events) {
++    const gone = await c.query('SELECT 1 FROM erased_events WHERE device_id=$1 AND external_event_id=$2', [device.id, e.eventId]);
++    if (gone.rowCount) { result.erased.push(e.eventId); continue; }
+     const ins = await c.query(
+       `INSERT INTO events (user_id, device_id, external_event_id, captured_at, payload, sequence_number)
+        VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (device_id, external_event_id) DO NOTHING`,

@@ -1,0 +1,116 @@
+
+> chronis-api@0.1.0 test
+> node --test --test-concurrency=1 "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: auth: validation, bad and revoked tokens, logout
+ok 1 - auth: validation, bad and revoked tokens, logout
+  ---
+  duration_ms: 1062.146502
+  type: 'test'
+  ...
+# Subtest: users cannot see or change each other’s data
+ok 2 - users cannot see or change each other’s data
+  ---
+  duration_ms: 691.694079
+  type: 'test'
+  ...
+# Subtest: idempotent: simultaneous duplicate batches store once; changed content conflicts
+ok 3 - idempotent: simultaneous duplicate batches store once; changed content conflicts
+  ---
+  duration_ms: 389.270526
+  type: 'test'
+  ...
+# Subtest: late events sort deterministically and complete a repeated memory
+ok 4 - late events sort deterministically and complete a repeated memory
+  ---
+  duration_ms: 371.56952
+  type: 'test'
+  ...
+# Subtest: OFF device, bad secret and erased device are rejected
+ok 5 - OFF device, bad secret and erased device are rejected
+  ---
+  duration_ms: 322.319418
+  type: 'test'
+  ...
+# Subtest: concurrent device erase and ingestion leaves nothing behind
+ok 6 - concurrent device erase and ingestion leaves nothing behind
+  ---
+  duration_ms: 1576.40881
+  type: 'test'
+  ...
+# Subtest: malformed and oversized payloads give 4xx
+ok 7 - malformed and oversized payloads give 4xx
+  ---
+  duration_ms: 303.731729
+  type: 'test'
+  ...
+# Subtest: audit holds counts only and is append-only; errors do not log content
+ok 8 - audit holds counts only and is append-only; errors do not log content
+  ---
+  duration_ms: 335.263032
+  type: 'test'
+  ...
+# Subtest: export: pending to completed, consistent snapshot, own data only
+ok 9 - export: pending to completed, consistent snapshot, own data only
+  ---
+  duration_ms: 591.143111
+  type: 'test'
+  ...
+# Subtest: account erase removes data and sessions
+ok 10 - account erase removes data and sessions
+  ---
+  duration_ms: 302.487922
+  type: 'test'
+  ...
+# Subtest: FIX 1: a replayed batch cannot bring back an erased event
+ok 11 - FIX 1: a replayed batch cannot bring back an erased event
+  ---
+  duration_ms: 574.38086
+  type: 'test'
+  ...
+# Subtest: FIX 2: exports containing erased data are destroyed
+ok 12 - FIX 2: exports containing erased data are destroyed
+  ---
+  duration_ms: 331.817791
+  type: 'test'
+  ...
+# Subtest: FIX 2: an export running during an erase is discarded
+ok 13 - FIX 2: an export running during an erase is discarded
+  ---
+  duration_ms: 367.26713
+  type: 'test'
+  ...
+# Subtest: rule A: only explicit leading statements
+ok 14 - rule A: only explicit leading statements
+  ---
+  duration_ms: 18.953151
+  type: 'test'
+  ...
+# Subtest: rule B: three distinct days within 30
+ok 15 - rule B: three distinct days within 30
+  ---
+  duration_ms: 2.286203
+  type: 'test'
+  ...
+# Subtest: last Tuesday is strictly before today
+ok 16 - last Tuesday is strictly before today
+  ---
+  duration_ms: 0.708883
+  type: 'test'
+  ...
+# Subtest: ask cites support, filters by date, and refuses otherwise
+ok 17 - ask cites support, filters by date, and refuses otherwise
+  ---
+  duration_ms: 5.58532
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8394.099181
