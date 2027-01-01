@@ -10,7 +10,7 @@ const NAV = [['/', 'Overview'], ['/devices', 'Devices'], ['/events', 'Events'], 
 export default function AppLayout() {
   const { user, setUser, logout } = useAuth();
   const [logoutError, setLogoutError] = useState('');
-  const store = useData();
+  const store = useData(!!user);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   // Events can arrive from devices at any time, so refetch on every page change.
@@ -33,8 +33,8 @@ export default function AppLayout() {
       <div className="main">
         <div className="top">
           <button className="menu" onClick={() => setOpen(true)}>Menu</button>
-          <span>{NAV.find(([to]) => to === pathname)?.[1]}</span>
-          <div className="row"><small>{user.email}</small><button onClick={() => logout().catch((e) => setLogoutError(e.message))}>Log out</button></div>
+          <span>{pathname === '/profile' ? 'Profile' : NAV.find(([to]) => to === pathname)?.[1]}</span>
+          <div className="row"><small>{user.email}</small><Link className="btn profile-link" to="/profile">Profile</Link><button onClick={() => logout().catch((e) => setLogoutError(e.message))}>Log out</button></div>
         </div>
         <main>
           {logoutError && <ErrorState message={'Log out failed. ' + logoutError} />}

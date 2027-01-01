@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../services/api';
-export function useData() {
+export function useData(enabled = true) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const reload = useCallback(async () => {
     try { setData(await api.getAll()); setError(''); } catch (e) { setError(e.message); }
   }, []);
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => { if (enabled) reload(); }, [enabled, reload]);
   return { data, error, reload };
 }
 // Wraps a user action with busy + error state. run() resolves true on success.

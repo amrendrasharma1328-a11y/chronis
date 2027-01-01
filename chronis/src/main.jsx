@@ -9,6 +9,7 @@ import Events from './pages/Events';
 import Memories from './pages/Memories';
 import Ask from './pages/Ask';
 import Settings from './pages/Settings';
+import Profile from './pages/Profile';
 import './styles/index.css';
 
 createRoot(document.getElementById('root')).render(
@@ -22,6 +23,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="memories" element={<Memories />} />
       <Route path="ask" element={<Ask />} />
       <Route path="settings" element={<Settings />} />
+      <Route path="profile" element={<Profile />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></AuthProvider></BrowserRouter>
