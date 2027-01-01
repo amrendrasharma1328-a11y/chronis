@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
+import MemoryFlow from '../components/MemoryFlow';
 
 const steps = [
   {
@@ -104,6 +105,8 @@ export default function Landing() {
             <span className="landing-rule-label">CLEAR, EXPLAINABLE RULES</span>
           </div>
         </section>
+
+        <MemoryFlow />
 
         <section className="landing-privacy" id="privacy">
           <div>
